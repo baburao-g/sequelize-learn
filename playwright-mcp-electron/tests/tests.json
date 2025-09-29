@@ -1,0 +1,220 @@
+{
+  "tests": [
+    {
+      "spec": {
+        "meta": {
+          "name": "1 SauceDemo Positive Test - Login & Add to Cart",
+          "description": "Successful login and adding items to cart",
+          "tags": [
+            "positive",
+            "saucedemo",
+            "e2e"
+          ]
+        },
+        "target": {
+          "type": "web",
+          "browser": "chromium"
+        },
+        "variables": {
+          "baseUrl": "https://www.saucedemo.com"
+        },
+        "secrets": {
+          "username": "standard_user",
+          "password": "secret_sauce"
+        },
+        "assets": {
+          "screenshotOn": "always",
+          "video": true,
+          "har": true
+        },
+        "steps": [
+          {
+            "action": "goto",
+            "url": "${baseUrl}"
+          },
+          {
+            "action": "fill",
+            "locator": {
+              "css": "#user-name"
+            },
+            "value": "${username}"
+          },
+          {
+            "action": "fill",
+            "locator": {
+              "css": "#password"
+            },
+            "value": "${password}"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": "#login-button"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".title"
+            }
+          },
+          {
+            "assert": "textContains",
+            "locator": {
+              "css": ".title"
+            },
+            "value": "Products"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": "#add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".shopping_cart_badge"
+            }
+          },
+          {
+            "assert": "textEquals",
+            "locator": {
+              "css": ".shopping_cart_badge"
+            },
+            "value": "1"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": ".shopping_cart_link"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".cart_list"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".cart_item"
+            }
+          }
+        ]
+      },
+      "runOptions": {
+        "headless": false
+      }
+    },
+    {
+      "spec": {
+        "meta": {
+          "name": "2 SauceDemo Positive Test - Login & Add to Cart",
+          "description": "Successful login and adding items to cart",
+          "tags": [
+            "positive",
+            "saucedemo",
+            "e2e"
+          ]
+        },
+        "target": {
+          "type": "web",
+          "browser": "chromium"
+        },
+        "variables": {
+          "baseUrl": "https://www.saucedemo.com"
+        },
+        "secrets": {
+          "username": "standard_user",
+          "password": "secret_sauce"
+        },
+        "assets": {
+          "screenshotOn": "always",
+          "video": true,
+          "har": true
+        },
+        "steps": [
+          {
+            "action": "goto",
+            "url": "${baseUrl}"
+          },
+          {
+            "action": "fill",
+            "locator": {
+              "css": "#user-name"
+            },
+            "value": "${username}"
+          },
+          {
+            "action": "fill",
+            "locator": {
+              "css": "#password"
+            },
+            "value": "${password}"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": "#login-button"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".title"
+            }
+          },
+          {
+            "assert": "textContains",
+            "locator": {
+              "css": ".title"
+            },
+            "value": "Products"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": "#add-to-cart-sauce-labs-backpack"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".shopping_cart_badge"
+            }
+          },
+          {
+            "assert": "textEquals",
+            "locator": {
+              "css": ".shopping_cart_badge"
+            },
+            "value": "1"
+          },
+          {
+            "action": "click",
+            "locator": {
+              "css": ".shopping_cart_link"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".cart_list"
+            }
+          },
+          {
+            "assert": "visible",
+            "locator": {
+              "css": ".cart_item"
+            }
+          }
+        ]
+      },
+      "runOptions": {
+        "headless": false
+      }
+    }
+  ]
+}

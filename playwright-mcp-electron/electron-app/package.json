@@ -1,0 +1,12 @@
+{
+  "name": "playwright-mcp-electron-app",
+  "version": "1.0.0",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "29.1.5"
+  }
+}
